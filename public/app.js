@@ -81,12 +81,25 @@ function enterGame(code) {
   S.game = null; S.players = []; S.isHost = !!S.hostToken; S.seenLen = -1; S.seenRound = null; S.seenPrizes = null;
   LS.set("tombola:last", code);
   $("lobby").hidden = true; $("game").hidden = false; $("gCode").textContent = code; $("shareCode").textContent = code;
-  $("shareLink").textContent = shareUrl();
+  $("shareLink").textContent = shareUrl(); renderQr();
   try { if (location.hash.slice(1) !== code) history.replaceState(null, "", "#" + code); } catch {}
   buildBoard(); showMsg(""); renderAll();
   S.wantWs = true; S.retry = 0; connect();
 }
 function shareUrl() { return location.origin + "/#" + S.code; }
+function qrSvg(text) {
+  if (typeof qrcode !== "function") return "";
+  const q = qrcode(0, "M"); q.addData(text); q.make();
+  const n = q.getModuleCount(), m = 2, size = n + m * 2; let d = "";
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c + m} ${r + m}h1v1h-1z`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" role="img" aria-label="QR code per entrare nella partita ${esc(S.code)}"><rect width="${size}" height="${size}" fill="#fff"/><path d="${d}" fill="#123324"/></svg>`;
+}
+function renderQr() {
+  const svg = qrSvg(shareUrl());
+  $("qrSmall").innerHTML = svg; $("qrSmall").hidden = !svg; $("qrBtn").hidden = !svg;
+  $("qrBig").innerHTML = svg; $("qrCodeTxt").textContent = S.code || ""; $("qrUrl").textContent = shareUrl();
+}
+function openQr() { renderQr(); $("qrFull").hidden = false; }
 function connect() {
   clearTimeout(S.retryT);
   if (!S.wantWs) return;
@@ -249,6 +262,10 @@ $("newBtn").onclick = () => { $("confirmNew").hidden = false; };
 $("newNo").onclick = () => { $("confirmNew").hidden = true; };
 $("newYes").onclick = () => { $("confirmNew").hidden = true; hostCmd({ t: "new" }); };
 $("leaveBtn").onclick = leaveGame;
+$("qrBtn").onclick = openQr; $("qrSmall").onclick = openQr;
+$("qrClose").onclick = () => { $("qrFull").hidden = true; };
+$("qrFull").onclick = (e) => { if (e.target === $("qrFull")) $("qrFull").hidden = true; };
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("qrFull").hidden = true; });
 $("copyBtn").onclick = async () => {
   try { await navigator.clipboard.writeText(shareUrl()); toast("Link copiato!"); }
   catch { toast("Copia non riuscita: tieni premuto sul link per copiarlo."); }

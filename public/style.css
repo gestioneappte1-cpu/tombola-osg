@@ -146,3 +146,15 @@ input:focus{outline:2px solid var(--aqua);outline-offset:1px}
 @keyframes snow{to{background-position:60px 240px}}
 @media (prefers-reduced-motion:reduce){.snow{animation:none}}
 .top,main{position:relative;z-index:1}
+
+/* QR per entrare */
+.shareQr{display:flex;gap:12px;align-items:center}
+.qrSmall{flex:none;width:96px;height:96px;padding:0;border:0;background:#fff;border-radius:10px;overflow:hidden;cursor:zoom-in}
+.qrSmall svg,.qrBig svg{display:block;width:100%;height:100%}
+.qrFull{position:fixed;inset:0;z-index:20;background:rgba(18,51,36,.92);display:grid;place-items:center;padding:16px}
+.qrCard{background:#fff;border-radius:22px;padding:22px;text-align:center;width:min(560px,100%);max-height:100%;overflow:auto}
+.qrBig{width:min(420px,78vw,62vh);aspect-ratio:1;margin:4px auto 10px}
+.qrHint{margin:0 0 8px;font-weight:500}
+.qrCode{font:italic 800 1.6rem "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--dark)}
+.qrCode b{letter-spacing:.18em;color:var(--red);font-size:2.2rem}
+.qrUrl{color:var(--muted);font-size:.85rem;word-break:break-all;margin:4px 0 14px}

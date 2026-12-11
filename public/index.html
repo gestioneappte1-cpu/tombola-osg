@@ -82,9 +82,10 @@
           <div class="ctlRow"><button id="newYes" class="btn primary sm">Sì, ricomincia</button><button id="newNo" class="btn ghost sm">Annulla</button></div>
         </div>
         <div class="share">
-          Codice per i giocatori: <b id="shareCode"></b><br>
+          <div class="shareQr"><button type="button" id="qrSmall" class="qrSmall" aria-label="Mostra il QR a tutto schermo"></button>
+          <div>Inquadra il QR per entrare, oppure usa il codice <b id="shareCode"></b><br>
           <span class="shareLink" id="shareLink"></span>
-          <button id="copyBtn" class="btn ghost sm">Copia link</button>
+          <div class="ctlRow" style="margin-top:6px"><button id="copyBtn" class="btn ghost sm">Copia link</button><button id="qrBtn" class="btn primary sm">Mostra QR grande</button></div></div></div>
         </div>
       </div>
 
@@ -110,7 +111,18 @@
   </div>
 </section>
 </main>
+<div id="qrFull" class="qrFull" hidden>
+  <div class="qrCard">
+    <div class="xmasTag">🎄 Tombola di Natale · Underbeach 🎄</div>
+    <div id="qrBig" class="qrBig"></div>
+    <p class="qrHint">Inquadra con la fotocamera del telefono per entrare nella partita</p>
+    <div class="qrCode">Codice <b id="qrCodeTxt"></b></div>
+    <div class="qrUrl" id="qrUrl"></div>
+    <button id="qrClose" class="btn primary">Chiudi</button>
+  </div>
+</div>
 <div id="toast"></div>
+<script src="/qrcode.js"></script>
 <script type="module" src="/app.js"></script>
 </body>
 </html>
