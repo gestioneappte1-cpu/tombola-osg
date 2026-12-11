@@ -165,7 +165,7 @@ function renderAll() {
     S.seenLen = drawn.length; S.seenRound = g.round; S.seenPrizes = g.prizes;
   }
   $("ballNum").textContent = last || "?";
-  $("smorfia").textContent = last ? `${last} · ${SMORFIA[last - 1]}` : g ? "In attesa della prima estrazione…" : "Collegamento alla partita…";
+  $("smorfia").textContent = last ? `${last} · ${SMORFIA[last - 1]}${last === 25 ? " 🎄" : ""}` : g ? "In attesa della prima estrazione…" : "Collegamento alla partita…";
   $("count").textContent = g ? (g.prizes.tombola ? `Tombola! Partita finita dopo ${drawn.length} numeri.` : `Estratti ${drawn.length} su 90`) : "";
   $("prev").innerHTML = drawn.slice(-7, -1).reverse().map((n) => `<span>${n}</span>`).join("");
   const set = new Set(drawn);

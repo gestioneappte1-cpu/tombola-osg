@@ -3,22 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tombola · Official Summer Games</title>
+<title>Tombola di Natale · Underbeach</title>
 <link rel="icon" href="/favicon.png">
-<meta name="theme-color" content="#214d4b">
+<meta name="theme-color" content="#1d4a36">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+<div class="snow" aria-hidden="true"></div>
 <header class="top">
-  <a class="brand" href="/" id="homeLink"><img src="/mark.png" alt="OSG" class="mark"><div><h1>Tombola</h1><small>Official Summer Games</small></div></a>
+  <a class="brand" href="/" id="homeLink"><img src="/mark.png" alt="OSG" class="mark"><div><h1>Tombola di Natale</h1><small>Underbeach · Festa di Natale</small></div></a>
 </header>
 <main>
 
 <section id="lobby">
-  <div class="hero"><img src="/logo.png" alt="Official Summer Games" class="heroLogo"><h2 class="heroTitle">La tombola, tutti collegati</h2></div>
+  <div class="hero"><div class="xmasTag">🎄 Underbeach · Festa di Natale 🎄</div><img src="/logo.png" alt="Official Summer Games" class="heroLogo"><h2 class="heroTitle">La tombola di Natale, tutti collegati</h2>
+    <p class="rules">Premi: <b>Ambo</b>, <b>Terno</b>, <b>Quaterna</b>, <b>Cinquina</b> e <b>Tombola</b>. Ambo, terno, quaterna e cinquina valgono solo se i numeri sono <b>sulla stessa riga</b> della cartella.</p></div>
   <div class="lobby">
     <div class="panel">
       <h2>Entra in una partita</h2>
@@ -95,7 +97,7 @@
     </div>
 
     <div class="col">
-      <div class="panel"><h3>Premi</h3><div id="prizes" class="prizes"></div></div>
+      <div class="panel"><h3>Premi</h3><div id="prizes" class="prizes"></div><p class="note">Ambo, terno, quaterna e cinquina: solo numeri sulla stessa riga.</p></div>
       <div class="panel"><h3>Tabellone</h3><div id="board" class="board"></div></div>
       <div class="panel"><h3>Giocatori</h3><div id="people" class="people"></div></div>
       <div class="panel" id="verifyPanel" hidden>
