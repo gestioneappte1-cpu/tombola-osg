@@ -1,12 +1,14 @@
-# Tombola · Official Summer Games — su Cloudflare
+# Tombola di Natale · Underbeach — su Cloudflare
 
 App per giocare a tombola online: un banditore estrae i numeri, i giocatori li vedono in tempo reale sulle loro cartelle e i premi (ambo, terno, quaterna, cinquina, tombola) vengono assegnati in automatico.
+
+**Regola:** ambo, terno, quaterna e cinquina valgono solo con i numeri sulla **stessa riga** della cartella. La tombola vuole tutti i 15 numeri.
 
 Gira tutta su Cloudflare Workers con una Durable Object per ogni partita (piano gratuito sufficiente).
 
 ## Pubblicarla (una volta sola)
 
-Serve Node.js 18 o più recente sul computer.
+Serve Node.js 22.12 o più recente sul computer (la versione di wrangler nel package-lock lo richiede).
 
 ```bash
 cd tombola-cf
